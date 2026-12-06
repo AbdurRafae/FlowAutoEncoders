@@ -11,7 +11,7 @@ from copy import deepcopy
 import matplotlib.pyplot as plt
 
 import datetime
-import NAE
+import FAE
 from math import sqrt, prod
 
 from torch.utils.tensorboard import SummaryWriter
@@ -19,12 +19,12 @@ import io
 
 from collections import namedtuple
 from itertools import product
-from NAE.utils.types import Transform
-from NAE.utils.func import compute_jacobian, compute_volume_change
+from FAE.utils.types import Transform
+from FAE.utils.func import compute_jacobian, compute_volume_change
 
 from torch.autograd import grad
 from torch.autograd.forward_ad import dual_level, make_dual, unpack_dual
-from NAE.utils.utils import sum_except_batch, mean_except_batch
+from FAE.utils.utils import sum_except_batch, mean_except_batch
 from sklearn.neighbors import NearestNeighbors
 
 
@@ -225,9 +225,9 @@ def volume_change_surrogate(
     if trace_space == 'latent':
         x.requires_grad_()
         z = encode(x)
-        vs = NAE.loss.sample_v(z, hutchinson_samples)
+        vs = FAE.loss.sample_v(z, hutchinson_samples)
     else:
-        vs = NAE.loss.sample_v(x, hutchinson_samples)
+        vs = FAE.loss.sample_v(x, hutchinson_samples)
 
     for k in range(hutchinson_samples):
         v = vs[..., k]

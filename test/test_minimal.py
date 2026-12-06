@@ -1,7 +1,7 @@
 import sys
 print(sys.path)
 
-import NAE
+import FAE
 import torch.nn
 
 
@@ -22,7 +22,7 @@ def test_minimal():
         1
     )
 
-    loss = NAE.loss.test_surrogate_loss(
+    loss = FAE.loss.test_surrogate_loss(
         torch.randn(16, 2),
         encoder, decoder,
         latent_distribution,

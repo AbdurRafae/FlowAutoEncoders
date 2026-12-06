@@ -1,6 +1,14 @@
-# Normalizing AutoEncoders
+# Flow AutoEncoders
 
-This repository contains the implementation of Normalizing AutoEncoders (NAEs). The code in this repository is adapted from the official implementation of FFF ([Free-form flows: Make Any Architecture a Normalizing Flow](http://arxiv.org/abs/2310.16624)) and FIF ([Learning Distributions on Manifolds with Free-form Flows](https://arxiv.org/abs/2312.09852)), available at [https://github.com/vislearn/FFF](https://github.com/vislearn/FFF). We acknowledge the original authors for making their code publicly available.
+Official `PyTorch` implementation of **Flow AutoEncoders** — normalizing flows with approximate inverses, parameterized as separate encoder and decoder networks, covering both full-dimensional ($d=D$) and bottleneck ($d<D$) settings.
+
+This repository implements **Normalizing Autoencoders (NAEs)**. The accompanying paper ([link](abdurrafae.github.io/AAAI_2027/NAE.pdf)) shows that the surrogate losses used by existing flow autoencoders are suboptimal: both the encoder and decoder surrogates must be optimized in alignment with the reconstruction loss. NAE addresses this with a conditional loss that aligns the surrogate-loss gradient with that of the reconstruction loss.
+
+**Paper, authors, and BibTeX will be added upon publication.**
+
+
+**Acknowledgement**
+The code in this repository is adapted from the official implementation of FFF ([Free-form flows: Make Any Architecture a Normalizing Flow](http://arxiv.org/abs/2310.16624)) and FIF ([Learning Distributions on Manifolds with Free-form Flows](https://arxiv.org/abs/2312.09852)), available at [https://github.com/vislearn/FFF](https://github.com/vislearn/FFF). We acknowledge the original authors for making their code publicly available.
 
 ## Installation
 

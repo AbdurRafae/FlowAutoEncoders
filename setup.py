@@ -1,8 +1,8 @@
 from setuptools import setup, find_packages
 
 setup(
-    name='NAE',
-    description='Normalizing AutoEncoder',
+    name='FAE',
+    description='Flow AutoEncoders',
     version='1.0',
     packages=find_packages(exclude=['tests']),
     install_requires=[
