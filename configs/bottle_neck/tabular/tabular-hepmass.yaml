@@ -1,0 +1,19 @@
+data_set.name: hepmass
+
+max_epochs: 85
+
+models.0.latent_dim: &latent_dim 10
+models.1.latent_dim: *latent_dim
+
+loss_weights:
+  nll: 1
+  noisy_reconstruction: 30
+
+gradient_clip: 1.0
+
+optimizer:
+  name: adam
+  lr: 0.0003
+  betas: [0.9,0.99] 
+
+skip_val_nll: 5

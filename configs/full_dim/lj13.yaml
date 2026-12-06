@@ -1,0 +1,53 @@
+model: NAE.NAE
+
+data_set:
+  name: lj13
+  root: data/datasets
+
+loss_weights:
+  nll: 1
+  noisy_reconstruction: 200
+
+# lr_scheduler: "onecyclelr"
+
+models:
+  - name: NAE.model.ENGNN
+    n_dims: 3
+    latent_dim: data
+    n_features: 0
+    n_layers: 8
+
+latent_distribution:
+  name: position-feature-prior
+  n_dim: 3
+  n_one_hot: 0
+  n_charges: 0
+
+batch_size: 256
+optimizer:
+  name: adam
+  lr: 0.001
+  betas: [0.9, 0.99]
+
+gradient_clip: 1.0
+max_epochs: 400
+
+
+accelerator: "gpu"
+num_workers: 4
+
+log_det_estimator:
+  name: "surrogate"
+  hutchinson_samples: 1
+  trace_space: "data"
+  surrogate_version : 'cond'
+
+skip_val_nll: 10
+model_checkpoint:
+  # if skip_val_nll is False
+  #monitor: validation/nll
+  # if skip_val_nll is True or int
+  monitor: auto
+  save_last: True
+  every_n_epochs: 5
+  save_top_k: 5

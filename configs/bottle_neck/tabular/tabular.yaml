@@ -1,0 +1,37 @@
+## chain yamls for getting complete configuration
+## python -m lightning_trainable.launcher.fit tabular.yaml tabular-gas.yaml'
+
+model: NAE.NAE
+
+data_set:
+  # name: ... must be specified in separate config file
+  root: data
+
+noise: 0.01
+# max_epochs: ... must be specified in separate config file
+
+loss_weights:
+  nll: 1
+
+models:
+  - name: NAE.model.FullyConnectedNetwork
+    # activation: silu
+    # latent_dim: ... must be specified in separate config file
+    layer_spec: [ 256, 256 ]
+  - name: NAE.model.ResNet
+    # activation: silu
+    # latent_dim: ... must be specified in separate config file
+    layers_spec:
+      - [ 256, 256 ]
+      - [ 256, 256 ]
+
+lr_scheduler: "onecyclelr"
+
+batch_size: 512
+num_workers: 4
+
+log_det_estimator:
+  name: "surrogate"
+  hutchinson_samples: 1
+  trace_space: "latent"
+  surrogate_version : 'cond'

@@ -1,0 +1,10 @@
+#Activate for fine-tuning after 145 epochs using the last checkpoint
+#python -m lightning_trainable.launcher.fit --continue_from "checkpoint_path" lj55_continued.yaml --name "experiment_name"
+
+
+lr_scheduler:
+  name: ExponentialLR
+  kwargs:
+    gamma: 0.98
+  
+max_epochs: 360

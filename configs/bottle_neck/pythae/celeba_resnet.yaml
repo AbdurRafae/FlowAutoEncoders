@@ -1,0 +1,71 @@
+model: NAE.NAE
+
+noise: 0.01
+data_set:
+  name: celeba
+  root: data
+  load_to_memory: False  # set to false if your RAM is not big enough
+
+
+
+loss_weights:
+  nll: 1
+  noisy_reconstruction: 1
+
+log_det_estimator:
+  name: "surrogate"
+  hutchinson_samples: 1
+  trace_space: "latent"
+  surrogate_version : 'enc'
+
+
+skip_val_nll: False # Skip nll validation after first batch
+
+
+
+
+
+max_epochs: 50  # For the benchmark, we stop the process after 5 hours
+# warm_up_epochs:
+#   - 0
+#   - 5
+
+models:
+  - name: NAE.model.ConvResNet
+    data_dim: 12288
+    cond_dim: 0
+    latent_dim: 64
+    activation : &activation relu
+    encoder_spec:
+    - - {type: conv, out: 64, k: 4, s: 2, p: 1}
+    - - {type: conv, out: 128, k: 4, s: 2, p: 1}
+    - - {type: conv, out: 128, k: 3, s: 2, p: 1}
+    - - {type: conv, out: 128, k: 3, s: 2, p: 1}
+    - - {type: res, activation: *activation}
+    - - {type: res, activation: *activation}
+    decoder_spec:
+    - - {type: unflatten, out: 128, size: 4}
+    - - {type: convt, out: 128, k: 3, s: 2, p: 1, op: 0}
+    - - {type: res, activation: *activation}
+    - - {type: res, activation: *activation}
+    - - {type: convt, out: 128, k: 5, s: 2, p: 1, op: 0}
+      - {type: act, activation: sigmoid}
+    - - {type: convt, out: 64, k: 5, s: 2, p: 1, op: 1}
+    - - {type: convt, out: 3, k: 4, s: 2, p: 1, op: 0}
+      - {type: act, activation: sigmoid}
+
+optimizer:
+  name: adam
+  lr: 0.001
+  betas: [0.9,0.99] 
+
+gradient_clip: 1.0
+
+batch_size: 100
+val_batch_size: 20
+
+model_checkpoint:
+  monitor: "validation/loss"
+  save_last: True
+  every_n_epochs: 5
+  save_top_k : -1

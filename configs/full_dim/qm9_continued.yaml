@@ -1,0 +1,11 @@
+#Activate for fine-tuning after 700 epochs using the last checkpoint
+#python -m lightning_trainable.launcher.fit --continue_from "checkpoint_path" qm9_continued.yaml --name "experiment_name"
+
+model: NAE.special.MoleculeNAE
+
+max_epochs: 800 
+
+lr_scheduler:
+  name: ExponentialLR
+  kwargs:
+    gamma: 0.99

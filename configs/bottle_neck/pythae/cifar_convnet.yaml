@@ -1,0 +1,73 @@
+model: NAE.NAE
+
+noise: 0.01
+data_set:
+  name: cifar10
+  root: data
+
+loss_weights:
+  nll: 1
+  noisy_reconstruction: 20
+
+
+max_epochs: 100
+skip_val_nll: True
+
+
+
+log_det_estimator:
+  name: "surrogate"
+  hutchinson_samples: 1
+  trace_space: "latent"
+  surrogate_version : 'cond'
+
+
+
+models:
+  - name: NAE.model.ConvResNet
+    data_dim: 3072
+    cond_dim: 0
+    latent_dim: 256
+    activation : &activation silu
+    encoder_spec:
+    - - {type: conv, out: 128, k: 4, s: 2, p: 1}
+      - {type: batch_norm}
+      - {type: act, activation: *activation}
+    - - {type: conv, out: 256, k: 4, s: 2, p: 1}
+      - {type: batch_norm}
+      - {type: act, activation: *activation}
+    - - {type: conv, out: 512, k: 4, s: 2, p: 1}
+      - {type: batch_norm}
+      - {type: act, activation: *activation}
+    - - {type: conv, out: 1024, k: 4, s: 2, p: 1}
+      - {type: batch_norm}
+      - {type: act, activation: *activation}
+    decoder_spec:
+    - - {type: unflatten, out: 1024, size: 8}
+    - - {type: convt, out: 512, k: 4, s: 2, p: 1, op: 0}
+      - {type: batch_norm}
+      - {type: act, activation: *activation}
+    - - {type: convt, out: 256, k: 4, s: 2, p: 1, op: 1}
+      - {type: batch_norm}
+      - {type: act, activation: *activation}
+    - - {type: convt, out: 3, k: 4, s: 1, p: 2, op: 0}
+      - {type: act, activation: sigmoid}
+
+optimizer:
+  name: adam
+  lr: 0.0001
+  betas: [0.9,0.99]
+
+
+gradient_clip: 1.0
+
+lr_scheduler:
+  name: ReduceLROnPlateau
+
+batch_size: 100
+
+model_checkpoint:
+  monitor: "validation/loss"
+  save_last: True
+  every_n_epochs: 10
+  save_top_k : -1

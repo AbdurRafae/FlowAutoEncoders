@@ -1,0 +1,55 @@
+model: NAE.special.MoleculeNAE
+# /NAE/model/en_graph_utils/egnn_qm9.py
+
+data_set:
+  name: qm9
+  root: data
+n_features: 6
+
+log_det_estimator:
+  name: "surrogate"
+  hutchinson_samples: 1
+  trace_space: "data"
+  surrogate_version : 'cond'
+
+loss_weights:
+  nll: 1
+  noisy_reconstruction: 2000
+
+models:
+  - name: NAE.model.ENGNN
+    n_dims: 3
+    latent_dim: data
+    n_features: 6
+    n_layers: 16
+
+latent_distribution:
+  name: position-feature-prior
+  n_dim: 3
+  n_one_hot: 5
+  n_charges: 1
+
+batch_size: 48
+optimizer:
+  name: adam
+  lr: 0.0001
+  betas: [0.9, 0.99]
+
+max_epochs: 700 # stop after 700 epochs and restart with learning rate scheduler
+gradient_clip: 1.0
+
+accelerator: "gpu"
+num_workers: 4
+
+skip_val_nll: 100  # Skip validation nll computation to save time
+skip_val: 10 # Skip validation computation to save time
+
+model_checkpoint:
+  # if skip_val_nll is False
+  #monitor: validation/nll
+  # if skip_val_nll is True or int
+  monitor: "training/loss"
+  save_last: True
+  every_n_epochs: 5
+  save_top_k: -1
+
